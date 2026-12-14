@@ -32,6 +32,12 @@ public class SnomedTaxonomyBuilder {
 
 	private final Logger logger = LoggerFactory.getLogger(getClass());
 
+	/**
+	 * The optional package type tag that follows the content type in file names of the current naming convention, e.g.
+	 * {@code der2_sRefsetEdition_OWLExpressionSnapshot_INT_20270131.txt}; names of the legacy convention have none.
+	 */
+	private static final String PACKAGE_TYPE_TAG = "(?:Edition|Extension|Derivative)?";
+
 	private static final LoadingProfile SNAPSHOT_LOADING_PROFILE = new LoadingProfile()
 			.withConcepts()
 			.withRelationships()
@@ -44,13 +50,13 @@ public class SnomedTaxonomyBuilder {
 			.withRefset(OWL_AXIOM_REFERENCE_SET)
 			.withRefset(MRCM_ATTRIBUTE_DOMAIN_INTERNATIONAL_REFERENCE_SET)
 			// Giving reference set filename patterns avoids reading them all
-			.withIncludedReferenceSetFilenamePattern(".*_sRefset_.*OWL.*")
-			.withIncludedReferenceSetFilenamePattern(".*_cissccRefset_.*MRCMAttributeDomain.*");
+			.withIncludedReferenceSetFilenamePattern(".*_sRefset" + PACKAGE_TYPE_TAG + "_.*OWL.*")
+			.withIncludedReferenceSetFilenamePattern(".*_cissccRefset" + PACKAGE_TYPE_TAG + "_.*MRCMAttributeDomain.*");
 
 	private static final LoadingProfile SNAPSHOT_LOADING_PROFILE_PLUS_LANGUAGE = SNAPSHOT_LOADING_PROFILE
 			.withDescriptions()
 			.withAllRefsets()// We don't know what the ID of the language reference set is going to be.
-			.withIncludedReferenceSetFilenamePattern("der2_cRefset_.*Language.*");
+			.withIncludedReferenceSetFilenamePattern("der2_cRefset" + PACKAGE_TYPE_TAG + "_.*Language.*");
 	
 	
 	private static final LoadingProfile OWL_SNAPSHOT_LOADING_PROFILE = new LoadingProfile()
